@@ -28,10 +28,11 @@ source "${HELPER_SCRIPTS_PATH:-}"/usr/libexec/helper-scripts/live-mode.sh
 
 log() {
   if [ "${VERBOSE-}" = "true" ]; then
-    stecho "$*" || true
+    NO_COLOR=1 stecho "$*" || true
     return 0
   fi
-  stecho "$0: $*" | systemd-cat || true
+  ## Otherwise a line that starts with "<0>" sets its own priority.
+  NO_COLOR=1 stecho "$0: $*" | systemd-cat --level-prefix=false || true
   return 0
 }
 
@@ -86,6 +87,7 @@ sanity_tests() {
     'cat'
     'test'
     'printf'
+    'stecho'
     'stat'
     'mountpoint'
     'grep'

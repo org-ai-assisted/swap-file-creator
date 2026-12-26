@@ -77,5 +77,6 @@ jobs:
           sudo env \
             "SWAP_FILE_CREATOR_REPO=${GITHUB_WORKSPACE}/swap-file-creator" \
             "HELPER_SCRIPTS_PATH=${GITHUB_WORKSPACE}/helper-scripts" \
+            "PYTHONPATH=${GITHUB_WORKSPACE}/helper-scripts/usr/lib/python3/dist-packages" \
             "PATH=${GITHUB_WORKSPACE}/helper-scripts/usr/bin:${PATH}" \
             "${GITHUB_WORKSPACE}/dist-ai/usr/bin/swap-file-creator-tests-e2e"
