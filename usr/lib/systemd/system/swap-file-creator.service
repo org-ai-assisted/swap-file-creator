@@ -19,6 +19,8 @@ ExecStart=/usr/share/swap-file-creator/swap-file-creator start
 ExecStop=/usr/share/swap-file-creator/swap-file-creator stop
 ## Added console for better look and feel.
 StandardOutput=journal+console
+## Otherwise a line that starts with "<0>" sets its own priority.
+SyslogLevelPrefix=false
 
 [Install]
 WantedBy=multi-user.target
