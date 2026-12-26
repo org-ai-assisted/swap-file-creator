@@ -60,10 +60,23 @@ jobs:
       - name: install dependencies
         run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends btrfs-progs util-linux bc python3 safe-rm
 
+      ## The subject sources helper-scripts live-mode.sh, which runs its sibling
+      ## /usr/libexec/helper-scripts/get_writable_fs_lists.sh via that hardcoded
+      ## installed path (not HELPER_SCRIPTS_PATH). On a bare runner helper-scripts
+      ## is only a checkout, so symlink it to the production location -- modelling
+      ## an installed system, where that absolute path resolves.
+      - name: expose helper-scripts at its installed path
+        run: |
+          sudo mkdir --parents /usr/libexec
+          sudo ln --symbolic --force --no-target-directory \
+            "${GITHUB_WORKSPACE}/helper-scripts/usr/libexec/helper-scripts" \
+            /usr/libexec/helper-scripts
+
       - name: run real-kernel swap e2e (root)
         run: |
           sudo env \
             "SWAP_FILE_CREATOR_REPO=${GITHUB_WORKSPACE}/swap-file-creator" \
             "HELPER_SCRIPTS_PATH=${GITHUB_WORKSPACE}/helper-scripts" \
+            "PYTHONPATH=${GITHUB_WORKSPACE}/helper-scripts/usr/lib/python3/dist-packages" \
             "PATH=${GITHUB_WORKSPACE}/helper-scripts/usr/bin:${PATH}" \
             "${GITHUB_WORKSPACE}/dist-ai/usr/bin/swap-file-creator-tests-e2e"
