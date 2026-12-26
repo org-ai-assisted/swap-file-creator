@@ -3,6 +3,8 @@
 ## Copyright (C) 2012 - 2026 ENCRYPTED SUPPORT LLC <adrelanos@whonix.org>
 ## See the file COPYING for copying conditions.
 
+## style-ok: printf-format -- rounds with '%.0f'
+
 # shellcheck disable=SC2004
 
 #set -x
@@ -21,15 +23,15 @@ source "${HELPER_SCRIPTS_PATH:-}"/usr/libexec/helper-scripts/strings.bsh
 # shellcheck source=../../../../helper-scripts/usr/libexec/helper-scripts/has.bsh
 source "${HELPER_SCRIPTS_PATH:-}"/usr/libexec/helper-scripts/has.bsh
 
-# shellcheck source=../../../../helper-scripts/usr/libexec/helper-scripts/live-mode.bsh
+# shellcheck source=../../../../helper-scripts/usr/libexec/helper-scripts/live-mode.sh
 source "${HELPER_SCRIPTS_PATH:-}"/usr/libexec/helper-scripts/live-mode.sh
 
 log() {
   if [ "${VERBOSE-}" = "true" ]; then
-    printf '%s\n' "$*" || true
+    stecho "$*" || true
     return 0
   fi
-  printf '%s\n' "$0: $*" | systemd-cat || true
+  stecho "$0: $*" | systemd-cat || true
   return 0
 }
 
